@@ -1,0 +1,12 @@
+{
+  "name": "thai-gold-desk",
+  "version": "1.0.0",
+  "description": "Thai Gold Desk — Live 96.5% Thai gold prices, trading decision radar, P/L calculator, and AI prompt studio.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
