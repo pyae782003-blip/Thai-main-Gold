@@ -32,17 +32,6 @@
         </span>
       </a>
 
-      <nav class="command-nav" aria-label="Dashboard">
-        <ul>
-          <li><a href="#home" data-nav="home" class="is-active" data-t="navHome">ပင်မ</a></li>
-          <li><a href="#daily-prices" data-nav="daily-prices" data-t="quotes">နောက်ဆုံး ဈေးနှုန်းများ</a></li>
-          <li><a href="#trade-tracker" data-nav="trade-tracker" data-t="decision">ရွှေ အဝယ်/အရောင်း ဆုံးဖြတ်ချက်</a></li>
-          <li><a href="#gold-calculator" data-nav="gold-calculator" data-t="calc">ရွှေတုံး အမြတ်/အရှုံး တွက်ရန်</a></li>
-          <li><a href="#ask-ai" data-nav="ask-ai" data-t="chat">AI မှာ ဆက်မေးရန်</a></li>
-          <li><a href="#market-guide" data-nav="market-guide" data-t="navGuide">လမ်းညွှန်</a></li>
-        </ul>
-      </nav>
-
       <div class="command-tools">
         <label class="season-picker" aria-label="Thai festival and season theme">
           <span class="season-dot" aria-hidden="true"></span>
@@ -63,7 +52,25 @@
           <button id="my" type="button" aria-pressed="true">မြန်မာ</button>
           <button id="en" type="button" aria-pressed="false">English</button>
         </div>
+        <button id="menuToggle" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
       </div>
+
+      <nav id="navMenu" class="command-nav" aria-label="Dashboard" hidden>
+        <ul>
+          <li><a href="#home" data-nav="home" class="is-active" data-t="navHome">ပင်မ</a></li>
+          <li><a href="#daily-prices" data-nav="daily-prices" data-t="quotes">နောက်ဆုံး ဈေးနှုန်းများ</a></li>
+          <li><a href="#trade-tracker" data-nav="trade-tracker" data-t="decision">ရွှေ အဝယ်/အရောင်း ဆုံးဖြတ်ချက်</a></li>
+          <li><a href="#gold-calculator" data-nav="gold-calculator" data-t="calc">ရွှေတုံး အမြတ်/အရှုံး တွက်ရန်</a></li>
+          <li><a href="#ask-ai" data-nav="ask-ai" data-t="chat">AI မှာ ဆက်မေးရန်</a></li>
+          <li><a href="#market-guide" data-nav="market-guide" data-t="navGuide">လမ်းညွှန်</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 

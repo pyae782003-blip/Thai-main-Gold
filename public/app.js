@@ -1581,8 +1581,34 @@ const TradeTracker = (() => {
   return { render };
 })();
 
+// Right-side 3-line hamburger menu toggle
+const menuBtn = $('menuToggle');
+const navMenu = $('navMenu');
+function setMenuOpen(open) {
+  if (!menuBtn || !navMenu) return;
+  navMenu.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+if (menuBtn && navMenu) {
+  menuBtn.onclick = (e) => {
+    e.stopPropagation();
+    setMenuOpen(navMenu.hidden);
+  };
+  document.addEventListener('click', (e) => {
+    if (!navMenu.hidden && !navMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !navMenu.hidden) setMenuOpen(false);
+  });
+}
+
 // Scroll-spy for floating command bar nav
 const navLinks = [...document.querySelectorAll('.command-nav a[data-nav]')];
+for (const link of navLinks) {
+  link.addEventListener('click', () => setMenuOpen(false));
+}
 if ('IntersectionObserver' in window && navLinks.length) {
   const observer = new IntersectionObserver(
     (entries) => {
