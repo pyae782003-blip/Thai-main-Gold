@@ -1,0 +1,36 @@
+{
+  "quote": {
+    "at": "2026-12-20T02:31:00.000Z",
+    "no": 1,
+    "buy": 59200,
+    "sell": 59400,
+    "ornBuy": 58017.32,
+    "ornSell": 60200,
+    "change": 0
+  },
+  "world": {
+    "usdPerTroyOunce": 3657.75,
+    "spotAt": "2026-12-20T21:47:32.000Z",
+    "spotFresh": true,
+    "thbPerUsd": 34.20029895366218,
+    "fxDate": "2026-12-18",
+    "indicativeThbPerBahtWeight": 59164.50520663422,
+    "spotSource": "https://gold-api.com/",
+    "fxSource": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  },
+  "source": "https://www.goldtraders.or.th/",
+  "retrievedAt": "2026-12-20T21:45:35.929Z",
+  "unit": "THB per baht-weight",
+  "freshness": "earlier_announcement",
+  "history": [
+    {
+      "at": "2026-12-20T02:31:00.000Z",
+      "no": 1,
+      "buy": 59200,
+      "sell": 59400,
+      "ornBuy": 58017.32,
+      "ornSell": 60200,
+      "change": 0
+    }
+  ]
+}

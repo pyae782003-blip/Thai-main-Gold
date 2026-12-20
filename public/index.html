@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="my" data-festival="new-year">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thai Gold Desk</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <meta name="description" content="Thai 96.5% gold desk — official GTA daily quotes, world spot parity, trade decision radar, P/L calculator, and AI prompt studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="halftone halftone-tr"></span>
+    <span class="halftone halftone-bl"></span>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <header class="command-bar">
+    <div class="command-inner">
+      <a class="brand" href="/">
+        <span class="brand-emblem" aria-hidden="true">
+          <img src="/logo.png" alt="" class="brand-logo-img" width="40" height="40">
+        </span>
+        <span class="brand-copy">
+          <strong class="accent-text">Thai Gold Desk</strong>
+          <small id="brandSeasonBadge">96.5% · THAILAND</small>
+        </span>
+      </a>
+
+      <nav class="command-nav" aria-label="Dashboard">
+        <ul>
+          <li><a href="#home" data-nav="home" class="is-active" data-t="navHome">ပင်မ</a></li>
+          <li><a href="#daily-prices" data-nav="daily-prices" data-t="quotes">နောက်ဆုံး ဈေးနှုန်းများ</a></li>
+          <li><a href="#trade-tracker" data-nav="trade-tracker" data-t="decision">ရွှေ အဝယ်/အရောင်း ဆုံးဖြတ်ချက်</a></li>
+          <li><a href="#gold-calculator" data-nav="gold-calculator" data-t="calc">ရွှေတုံး အမြတ်/အရှုံး တွက်ရန်</a></li>
+          <li><a href="#ask-ai" data-nav="ask-ai" data-t="chat">AI မှာ ဆက်မေးရန်</a></li>
+          <li><a href="#market-guide" data-nav="market-guide" data-t="navGuide">လမ်းညွှန်</a></li>
+        </ul>
+      </nav>
+
+      <div class="command-tools">
+        <label class="season-picker" aria-label="Thai festival and season theme">
+          <span class="season-dot" aria-hidden="true"></span>
+          <select id="seasonSelect" title="Thai Season & Festival Theme">
+            <option value="auto">Auto · Thailand</option>
+            <option value="new-year">New Year</option>
+            <option value="chinese-new-year">Chinese New Year</option>
+            <option value="songkran">Songkran</option>
+            <option value="mothers-day">Mother's Day</option>
+            <option value="loy-krathong">Loy Krathong</option>
+            <option value="fathers-day">National / Father's Day</option>
+            <option value="season-hot">Hot Season</option>
+            <option value="season-rainy">Rainy Season</option>
+            <option value="season-cool">Cool Season</option>
+          </select>
+        </label>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="my" type="button" aria-pressed="true">မြန်မာ</button>
+          <button id="en" type="button" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Home Page Stage (Device Year + Date + Live Gold Prices) -->
+    <section id="home" class="hero-ceremony glass-panel">
+      <!-- Dynamic seasonal & Thai festival decorative accents -->
+      <div id="festivalDeco" class="festival-deco" aria-hidden="true"></div>
+
+      <div class="hero-center">
+        <p class="festival-kicker" id="festivalGreeting">HAPPY NEW YEAR</p>
+
+        <!-- Monumental Device Year + Seasonal Emblem for '0' + Tilted Circular Date Coin -->
+        <div class="year-stage">
+          <div class="year-display" id="yearDisplay" aria-label="Current Device Year"></div>
+
+          <div class="date-coin" id="dateCoin" aria-label="Current device date">
+            <span class="coin-weekday" id="coinWeekday">—</span>
+            <strong class="coin-day" id="coinDay">—</strong>
+            <span class="coin-month" id="coinMonth">—</span>
+          </div>
+        </div>
+
+        <!-- Outlined Speech Pill ("LET'S CELEBRATE" style) -->
+        <div class="speech-pill">
+          <span class="speech-notch" aria-hidden="true"></span>
+          <span id="festivalBanner">THAI GOLD DESK · 96.5% · BE 2569</span>
+        </div>
+
+        <div class="hero-meta-date">
+          <span class="pulse-dot" id="liveDot" aria-hidden="true"></span>
+          <span id="bangkokFullDate" class="mono">—</span>
+          <span class="meta-sep">·</span>
+          <span id="seasonBadgeText">—</span>
+        </div>
+
+        <h1 class="hero-title" data-t="title"></h1>
+        <p class="hero-sub" data-t="sub"></p>
+
+        <div class="stamp-bar" id="stampWrap">
+          <span class="stamp-dot" aria-hidden="true"></span>
+          <p class="stamp" id="stamp" role="status"></p>
+        </div>
+
+        <!-- Home Live Gold Price Showcase -->
+        <div class="home-gold-showcase" aria-label="Home live gold prices">
+          <div class="home-gold-card">
+            <span class="home-gold-tag" data-t="bar"></span>
+            <div class="home-gold-pair">
+              <div>
+                <small data-t="shopBuys"></small>
+                <strong id="homeBarBuy" class="mono">—</strong>
+              </div>
+              <div>
+                <small data-t="shopSells"></small>
+                <strong id="homeBarSell" class="mono accent-text">—</strong>
+              </div>
+            </div>
+          </div>
+          <div class="home-gold-card">
+            <span class="home-gold-tag" data-t="orn"></span>
+            <div class="home-gold-pair">
+              <div>
+                <small data-t="ornBuy"></small>
+                <strong id="homeOrnBuy" class="mono">—</strong>
+              </div>
+              <div>
+                <small data-t="shopSells"></small>
+                <strong id="homeOrnSell" class="mono">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="refresh" class="btn btn-pill-primary">
+            <svg class="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span data-t="refresh"></span>
+            <span class="btn-chevron" aria-hidden="true">›</span>
+          </button>
+          <a class="btn btn-pill-outline" href="https://www.goldtraders.or.th/" target="_blank" rel="noopener">
+            <span data-t="source"></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact Live Telemetry Strip -->
+      <aside class="telemetry-strip" aria-label="Market telemetry summary">
+        <div class="telemetry-item">
+          <span class="metric-label" data-t="spread"></span>
+          <strong class="mono accent-text" id="heroSpread">—</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="metric-label" data-t="marketDirection"></span>
+          <div class="telemetry-inline">
+            <strong class="mono" id="heroChange">—</strong>
+            <span class="chip chip-accent" id="heroChangeBadge">—</span>
+          </div>
+        </div>
+        <div class="telemetry-item">
+          <span class="metric-label" data-t="worldDeltaLabel"></span>
+          <strong class="mono" id="heroWorldDelta">—</strong>
+        </div>
+        <div class="telemetry-item telemetry-item-link">
+          <span class="metric-label" id="heroSeqLabel">GTA 96.5%</span>
+          <a class="prism-link" id="aiQuickLink" href="/ai">
+            <span data-t="quickViewLink"></span> →
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- User Guide & Thai Gold Market Explainer Bar -->
+    <section id="market-guide" class="section-block guide-bar glass-panel" aria-labelledby="guideHeading">
+      <div class="guide-bar-head">
+        <div class="guide-title-wrap">
+          <span class="eyebrow" data-t="guideEyebrow"></span>
+          <h2 id="guideHeading" data-t="guideTitle"></h2>
+        </div>
+        <div class="guide-controls">
+          <div class="guide-tabs" role="tablist" aria-label="Guide topics">
+            <button type="button" id="guideTabFuncs" role="tab" aria-selected="true" aria-controls="guidePanelFuncs" data-t="guideTabFuncs"></button>
+            <button type="button" id="guideTabMarket" role="tab" aria-selected="false" aria-controls="guidePanelMarket" data-t="guideTabMarket"></button>
+          </div>
+          <button type="button" id="guideToggle" class="guide-toggle-btn" aria-expanded="true" data-t="guideHide"></button>
+        </div>
+      </div>
+
+      <div id="guideBody" class="guide-body">
+        <div id="guidePanelFuncs" class="guide-grid" role="tabpanel" aria-labelledby="guideTabFuncs">
+          <div class="guide-card">
+            <span class="guide-num mono">01</span>
+            <h3 data-t="gFunc1Title"></h3>
+            <p data-t="gFunc1Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">02</span>
+            <h3 data-t="gFunc2Title"></h3>
+            <p data-t="gFunc2Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">03</span>
+            <h3 data-t="gFunc3Title"></h3>
+            <p data-t="gFunc3Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">04</span>
+            <h3 data-t="gFunc4Title"></h3>
+            <p data-t="gFunc4Desc"></p>
+          </div>
+        </div>
+
+        <div id="guidePanelMarket" class="guide-grid" role="tabpanel" aria-labelledby="guideTabMarket" hidden>
+          <div class="guide-card">
+            <span class="guide-num mono">96.5%</span>
+            <h3 data-t="gMkt1Title"></h3>
+            <p data-t="gMkt1Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">BAR</span>
+            <h3 data-t="gMkt2Title"></h3>
+            <p data-t="gMkt2Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">GTA</span>
+            <h3 data-t="gMkt3Title"></h3>
+            <p data-t="gMkt3Desc"></p>
+          </div>
+          <div class="guide-card">
+            <span class="guide-num mono">THB</span>
+            <h3 data-t="gMkt4Title"></h3>
+            <p data-t="gMkt4Desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Quotes Bento -->
+    <section id="daily-prices" class="section-block" aria-labelledby="ql">
+      <div class="section-head">
+        <div>
+          <h2 id="ql" data-t="quotes"></h2>
+          <p class="section-sub" data-t="perspective"></p>
+        </div>
+        <span class="unit-pill" data-t="unit"></span>
+      </div>
+
+      <div class="bento-quotes">
+        <article class="quote-card quote-card-bar glass-panel">
+          <div class="quote-card-top">
+            <div class="quote-title-group">
+              <span class="quote-icon icon-bar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 17h16l-2.5-9h-11L4 17Z"/><path d="M6.5 8 9 5h6l2.5 3"/>
+                </svg>
+              </span>
+              <h3 data-t="bar"></h3>
+            </div>
+            <span class="spread-pill mono" id="barSpreadPill">—</span>
+          </div>
+          <div class="quote-values">
+            <div class="quote-cell">
+              <small data-t="shopBuys"></small>
+              <strong id="bb" class="mono">—</strong>
+            </div>
+            <div class="quote-cell quote-cell-highlight">
+              <small data-t="shopSells"></small>
+              <strong id="bs" class="mono accent-text">—</strong>
+            </div>
+          </div>
+          <div class="spread-meter" aria-hidden="true">
+            <div class="spread-track"><span class="spread-fill" id="barSpreadFill"></span></div>
+          </div>
+        </article>
+
+        <article class="quote-card quote-card-orn glass-panel">
+          <div class="quote-card-top">
+            <div class="quote-title-group">
+              <span class="quote-icon icon-orn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="13" r="6"/><path d="M9 5h6l-1.5 2h-3L9 5Z"/>
+                </svg>
+              </span>
+              <h3 data-t="orn"></h3>
+            </div>
+            <span class="spread-pill mono" id="ornSpreadPill">—</span>
+          </div>
+          <div class="quote-values">
+            <div class="quote-cell">
+              <small data-t="ornBuy"></small>
+              <strong id="ob" class="mono">—</strong>
+            </div>
+            <div class="quote-cell quote-cell-highlight">
+              <small data-t="shopSells"></small>
+              <strong id="os" class="mono">—</strong>
+            </div>
+          </div>
+          <div class="spread-meter" aria-hidden="true">
+            <div class="spread-track"><span class="spread-fill spread-fill-orn" id="ornSpreadFill"></span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Decision Radar & Trade Tracker -->
+    <section id="trade-tracker" class="section-block" aria-labelledby="dl-head">
+      <div class="trade-command glass-panel">
+        <div class="radar-col">
+          <div class="radar-head">
+            <div>
+              <span class="eyebrow" data-t="decisionDesc"></span>
+              <h2 id="dl-head" data-t="decision"></h2>
+            </div>
+            <div class="radar-badges">
+              <span class="live-engine-chip" id="engineActiveBadge">
+                <span class="live-engine-dot" aria-hidden="true"></span>
+                <span data-t="engineLive"></span>
+              </span>
+              <span class="audio-chip" id="audioStatus">
+                <span class="audio-dot" aria-hidden="true"></span>
+                <span id="audioLabel" data-t="audioStandby"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="signal-stage" id="signalStage" data-hit="">
+            <div class="signal-beacon" aria-hidden="true">
+              <span class="beacon-ring"></span>
+              <span class="beacon-core"></span>
+            </div>
+            <div class="signal-copy">
+              <p id="decisionSignal" class="trade-pill" role="status" data-hit=""></p>
+              <p id="decisionReason" class="signal-reason"></p>
+            </div>
+          </div>
+
+          <div class="parity-box" id="parityBox">
+            <div class="parity-head">
+              <span data-t="parityGaugeTitle"></span>
+              <span class="mono" id="paritySummary">—</span>
+            </div>
+            <div class="parity-bar" aria-hidden="true">
+              <div class="parity-zone" id="parityZone"></div>
+              <div class="parity-marker" id="parityMarker"></div>
+            </div>
+            <div class="parity-legend">
+              <span id="parityLeftLabel" class="mono">—</span>
+              <span id="parityRightLabel" class="mono">—</span>
+            </div>
+          </div>
+
+          <details class="drawer world">
+            <summary>
+              <span data-t="worldTitle"></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="drawer-body">
+              <dl class="telemetry-dl">
+                <div>
+                  <dt data-t="worldSpot"></dt>
+                  <dd id="worldSpot" class="mono">—</dd>
+                </div>
+                <div>
+                  <dt data-t="worldRate"></dt>
+                  <dd id="worldRate" class="mono">—</dd>
+                </div>
+                <div>
+                  <dt data-t="worldValue"></dt>
+                  <dd id="worldValue" class="mono accent-text">—</dd>
+                </div>
+              </dl>
+              <p id="worldAsOf" class="note"></p>
+              <p class="note" data-t="worldMethod"></p>
+              <p class="note source-links">
+                <a href="https://gold-api.com/" target="_blank" rel="noopener">Gold API ↗</a>
+                <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB ↗</a>
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="ledger-col">
+          <div class="ledger-head">
+            <h3 data-t="tradeHead"></h3>
+            <span class="muted small-note" data-t="signalRecord"></span>
+          </div>
+
+          <div class="trade-actions">
+            <button id="tradeBuy" type="button" class="btn btn-buy">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span data-t="tradeBuy"></span>
+            </button>
+            <button id="tradeSell" type="button" class="btn btn-sell">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span data-t="tradeSell"></span>
+            </button>
+          </div>
+
+          <p id="tradeFeedback" class="feedback-pill" role="status"></p>
+
+          <div class="progress-panel" id="tradeProgressWrap">
+            <p id="tradeProgress" class="progress-text"></p>
+          </div>
+
+          <p class="note safety-note" data-t="tradeSafety"></p>
+
+          <details class="drawer history-drawer">
+            <summary>
+              <span data-t="tradeHistory"></span>
+              <span class="history-count mono" id="tradeCount">0</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="drawer-body">
+              <ul id="tradeHistory" class="trade-timeline"></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paired Studio: P/L Lab + Ask AI & Manual Vault -->
+    <section class="studio-grid">
+      <article id="gold-calculator" class="glass-panel studio-card">
+        <div class="card-header">
+          <div>
+            <h2 data-t="calc"></h2>
+            <p class="muted" data-t="calcDesc"></p>
+          </div>
+          <button id="use" type="button" class="btn btn-pill-outline" data-t="useQuote" disabled></button>
+        </div>
+
+        <div class="input-grid">
+          <label class="field">
+            <span data-t="qty"></span>
+            <div class="input-wrap">
+              <input id="qty" type="number" min="0.01" max="10000" step="0.01" value="1" inputmode="decimal">
+              <span class="input-unit">BAHT</span>
+            </div>
+          </label>
+          <label class="field">
+            <span data-t="cost"></span>
+            <div class="input-wrap">
+              <input id="cost" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00">
+              <span class="input-unit">THB</span>
+            </div>
+          </label>
+          <label class="field">
+            <span data-t="exit"></span>
+            <div class="input-wrap">
+              <input id="exit" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00">
+              <span class="input-unit">THB</span>
+            </div>
+          </label>
+          <label class="field">
+            <span data-t="fees"></span>
+            <div class="input-wrap">
+              <input id="fees" type="number" min="0" step="0.01" value="0" inputmode="decimal">
+              <span class="input-unit">THB</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="pl-readout" id="plReadout" data-state="neutral">
+          <dl class="pl-dl">
+            <div class="pl-metric">
+              <dt data-t="breakeven"></dt>
+              <dd id="be" class="mono">—</dd>
+            </div>
+            <div class="pl-metric pl-metric-net">
+              <dt data-t="net"></dt>
+              <dd id="net" class="mono">—</dd>
+            </div>
+          </dl>
+          <div class="pl-bar" aria-hidden="true">
+            <span class="pl-bar-fill" id="plBarFill"></span>
+          </div>
+        </div>
+      </article>
+
+      <article id="ask-ai" class="glass-panel studio-card">
+        <div class="card-header">
+          <div>
+            <h2 data-t="chat"></h2>
+            <p class="muted" data-t="chatDesc"></p>
+          </div>
+        </div>
+
+        <div class="ai-studio-box">
+          <div class="ai-context-chips" aria-hidden="true">
+            <span class="chip">GTA 96.5%</span>
+            <span class="chip">XAU Spot</span>
+            <span class="chip">ECB USD/THB</span>
+            <span class="chip">/ai Snapshot</span>
+          </div>
+          <button id="copy" type="button" class="btn btn-pill-primary btn-wide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span data-t="copy"></span>
+            <span class="btn-chevron" aria-hidden="true">›</span>
+          </button>
+          <p id="copied" class="feedback-pill" role="status"></p>
+        </div>
+
+        <details class="drawer manual-drawer">
+          <summary>
+            <span data-t="manual"></span>
+            <span class="manual-badge" id="manualActiveBadge" hidden>MANUAL</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="drawer-body">
+            <p class="note" data-t="manualDesc"></p>
+            <div class="input-grid">
+              <label class="field">
+                <span data-t="shopBuys"></span>
+                <div class="input-wrap">
+                  <input id="mb" type="number" step="0.01" min="0.01" placeholder="59200" inputmode="decimal">
+                  <span class="input-unit">THB</span>
+                </div>
+              </label>
+              <label class="field">
+                <span data-t="shopSells"></span>
+                <div class="input-wrap">
+                  <input id="ms" type="number" step="0.01" min="0.01" placeholder="59400" inputmode="decimal">
+                  <span class="input-unit">THB</span>
+                </div>
+              </label>
+            </div>
+            <div class="manual-actions">
+              <button id="apply" type="button" class="btn btn-pill-outline" data-t="apply"></button>
+            </div>
+            <p id="manualMsg" class="feedback-pill" role="status"></p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <p data-t="footer"></p>
+      <div class="footer-links">
+        <a href="https://www.goldtraders.or.th/" target="_blank" rel="noopener">Gold Traders Association ↗</a>
+        <a href="/ai" id="footerAiLink">/ai</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
