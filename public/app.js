@@ -86,6 +86,18 @@ const L = {
     worldDeltaLabel: 'Local vs world metal value',
     quickViewLink: 'Quick snapshot',
     parityGaugeTitle: 'Local sell vs world parity ceiling',
+    parityCheap: 'Cheap',
+    parityFair: 'Fair range',
+    parityHigh: 'Above limit',
+    parityWorldCol: 'World metal value',
+    parityLocalCol: 'Current Thai shop sell',
+    parityLimitCol: 'Fair max limit',
+    parityStatusCheap: 'Below world value',
+    parityStatusFair: 'Within fair range',
+    parityStatusHigh: 'Above fair limit',
+    parityExpCheap: 'Thai shop sell ({local}) is {gap} THB below the world metal value ({world}) — attractive value zone.',
+    parityExpFair: 'Thai shop sell ({local}) is within the fair range ({world} to {limit} THB including shop spread).',
+    parityExpHigh: 'Thai shop sell ({local}) is {gap} THB above world value ({world}), exceeding the fair limit ({limit}) by {over} THB.',
     audioStandby: 'Alert standby',
     audioArmed: 'Sound armed',
     engineLive: 'Always Active',
@@ -201,6 +213,18 @@ const L = {
     worldDeltaLabel: 'ထိုင်းဈေး vs ကမ္ဘာ့ရွှေတန်ဖိုး',
     quickViewLink: 'အကျဉ်းကြည့်ရန်',
     parityGaugeTitle: 'ထိုင်းဆိုင်ရောင်းဈေး vs ကမ္ဘာ့ဈေး နှိုင်းယှဉ်ချက်',
+    parityCheap: 'သက်သာ',
+    parityFair: 'သင့်တင့်ဘောင်',
+    parityHigh: 'ဈေးမြင့်နေ',
+    parityWorldCol: 'ကမ္ဘာ့ရွှေတန်ဖိုး',
+    parityLocalCol: 'လက်ရှိ ထိုင်းဆိုင်ဈေး',
+    parityLimitCol: 'သင့်တင့်အမြင့်ဆုံးဘောင်',
+    parityStatusCheap: 'ကမ္ဘာ့ဈေးအောက် (သက်သာ)',
+    parityStatusFair: 'သင့်တင့်သောဈေးဘောင်',
+    parityStatusHigh: 'သင့်တင့်ဘောင်ထက် ကျော်နေ',
+    parityExpCheap: 'လက်ရှိ ထိုင်းဆိုင်ရောင်းဈေး ({local}) က ကမ္ဘာ့ရွှေတန်ဖိုး ({world}) ထက် {gap} THB သက်သာနေပါတယ်။',
+    parityExpFair: 'လက်ရှိ ထိုင်းဆိုင်ရောင်းဈေး ({local}) က သင့်တင့်သောဈေးဘောင် ({world} – {limit} THB) အတွင်းမှာ ရှိနေပါတယ်။',
+    parityExpHigh: 'လက်ရှိ ထိုင်းဆိုင်ရောင်းဈေး ({local}) က ကမ္ဘာ့ရွှေတန်ဖိုး ({world}) ထက် +{gap} THB မြင့်ပြီး သင့်တင့်ဘောင် ({limit}) ထက် {over} THB ကျော်နေပါတယ်။',
     audioStandby: 'သတိပေးအသံ အသင့်',
     audioArmed: 'အသံဖွင့်ထားသည်',
     engineLive: 'အမြဲ Active ဖြစ်နေသည်',
@@ -685,23 +709,7 @@ function buildSeasonalZeroMarkup(themeKey) {
 
     case 'chinese-new-year':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="cnyLantern" cx="38%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#FFE58F"/>
-              <stop offset="32%" stop-color="#EF4444"/>
-              <stop offset="78%" stop-color="#991B1B"/>
-              <stop offset="100%" stop-color="#450A0A"/>
-            </radialGradient>
-          </defs>
-          <line x1="60" y1="6" x2="60" y2="18" stroke="#F4C430" stroke-width="3"/>
-          <rect x="42" y="16" width="36" height="9" rx="3" fill="#F4C430" stroke="#FFE88F" stroke-width="1"/>
-          <ellipse cx="60" cy="59" rx="41" ry="37" fill="url(#cnyLantern)" stroke="#F4C430" stroke-width="2.2"/>
-          <ellipse cx="60" cy="59" rx="24" ry="37" fill="none" stroke="#F4C430" stroke-opacity="0.55" stroke-width="1.6"/>
-          <ellipse cx="60" cy="59" rx="10" ry="37" fill="none" stroke="#FFE88F" stroke-opacity="0.45" stroke-width="1.2"/>
-          <rect x="44" y="93" width="32" height="8" rx="3" fill="#F4C430"/>
-          <path d="M52 101v14M60 101v17M68 101v14" stroke="#F4C430" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+        <img src="/cny-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'songkran':
@@ -711,7 +719,7 @@ function buildSeasonalZeroMarkup(themeKey) {
 
     case 'mothers-day':
       return `<span class="year-emblem" aria-label="0">
-        <img src="/mothers-day-zero.png" alt="0" class="year-emblem-img">
+        <img src="/mothers-day-zero.png?v=2" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'loy-krathong':
@@ -734,7 +742,7 @@ function buildSeasonalZeroMarkup(themeKey) {
 
     case 'fathers-day':
       return `<span class="year-emblem" aria-label="0">
-        <img src="/fathers-day-zero.png" alt="0" class="year-emblem-img">
+        <img src="/fathers-day-zero.png?v=2" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'season-hot':
@@ -950,24 +958,73 @@ function renderTelemetry(x) {
   const seqText = manual ? 'MANUAL OVERRIDE' : x?.no ? `GTA #${x.no} · 96.5%` : 'GTA 96.5%';
   put('heroSeqLabel', seqText);
 
+  const parityBox = $('parityBox');
   const parityMarker = $('parityMarker');
   const paritySummary = $('paritySummary');
   const leftLabel = $('parityLeftLabel');
   const rightLabel = $('parityRightLabel');
+  const localLabel = $('parityLocalPrice');
+  const pinTag = $('parityPinPrice');
+  const statusBadge = $('parityStatusBadge');
+  const explainEl = $('parityExplain');
+
   if (x && Number.isFinite(x.sell) && Number.isFinite(wVal) && Number.isFinite(spread)) {
     const ceiling = wVal + spread;
-    const minScale = wVal - Math.max(spread * 2, 400);
-    const maxScale = ceiling + Math.max(spread * 2, 400);
-    const pct = Math.max(4, Math.min(96, ((x.sell - minScale) / (maxScale - minScale)) * 100));
+    // Map price directly onto the 3 visual zones:
+    // 0%–34% = Cheap (below worldVal), 34%–66% = Fair (worldVal..ceiling), 66%–100% = High (above ceiling)
+    const span = Math.max(spread, 200);
+    let pct;
+    let zone;
+    if (x.sell <= wVal) {
+      zone = 'cheap';
+      pct = 34 - Math.min(28, ((wVal - x.sell) / span) * 28);
+    } else if (x.sell <= ceiling) {
+      zone = 'fair';
+      pct = 34 + ((x.sell - wVal) / Math.max(1, ceiling - wVal)) * 32;
+    } else {
+      zone = 'high';
+      pct = 66 + Math.min(28, ((x.sell - ceiling) / span) * 28);
+    }
+    pct = Math.max(6, Math.min(94, pct));
+    parityBox.dataset.zone = zone;
     parityMarker.style.left = `${pct}%`;
+    pinTag.textContent = price(x.sell);
     paritySummary.textContent = `${signedPrice(delta)} THB`;
     leftLabel.textContent = `${price(wVal)} THB`;
+    localLabel.textContent = `${price(x.sell)} THB`;
     rightLabel.textContent = `${price(ceiling)} THB`;
+
+    if (zone === 'cheap') {
+      statusBadge.textContent = t('parityStatusCheap');
+      explainEl.textContent = t('parityExpCheap')
+        .replace('{local}', `${price(x.sell)} THB`)
+        .replace('{world}', `${price(wVal)} THB`)
+        .replace('{gap}', price(Math.abs(delta)));
+    } else if (zone === 'fair') {
+      statusBadge.textContent = t('parityStatusFair');
+      explainEl.textContent = t('parityExpFair')
+        .replace('{local}', `${price(x.sell)} THB`)
+        .replace('{world}', `${price(wVal)}`)
+        .replace('{limit}', `${price(ceiling)}`);
+    } else {
+      statusBadge.textContent = t('parityStatusHigh');
+      explainEl.textContent = t('parityExpHigh')
+        .replace('{local}', `${price(x.sell)} THB`)
+        .replace('{world}', `${price(wVal)} THB`)
+        .replace('{limit}', `${price(ceiling)} THB`)
+        .replace('{gap}', price(Math.abs(delta)))
+        .replace('{over}', price(x.sell - ceiling));
+    }
   } else {
+    parityBox.dataset.zone = 'neutral';
     parityMarker.style.left = '50%';
+    pinTag.textContent = '—';
     paritySummary.textContent = '—';
     leftLabel.textContent = '—';
+    localLabel.textContent = '—';
     rightLabel.textContent = '—';
+    statusBadge.textContent = '—';
+    explainEl.textContent = '';
   }
 }
 

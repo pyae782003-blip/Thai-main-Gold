@@ -2028,9 +2028,9 @@ html[data-festival="new-year"] .year-display {
   font-size: 0.92rem;
 }
 
-/* Parity Gauge */
+/* Parity Gauge — Clear 3-Zone Visual Comparison */
 .parity-box {
-  padding: 0.95rem 1.05rem;
+  padding: 1.05rem 1.15rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--bg-input);
@@ -2041,52 +2041,168 @@ html[data-festival="new-year"] .year-display {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.82rem;
-  color: var(--text-soft);
-  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
 }
+
+.parity-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.parity-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-soft);
+}
+
+.parity-box[data-zone="cheap"] .parity-verdict {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(22, 163, 74, 0.2);
+  color: #86efac;
+}
+
+.parity-box[data-zone="fair"] .parity-verdict {
+  border-color: var(--border-strong);
+  background: var(--accent-bg);
+  color: var(--accent-light);
+}
+
+.parity-box[data-zone="high"] .parity-verdict {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+
+.parity-zones-label {
+  display: grid;
+  grid-template-columns: 34% 32% 34%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-bottom: 0.38rem;
+  color: var(--text-muted);
+}
+
+.parity-zones-label span:nth-child(1) { color: #86efac; text-align: left; }
+.parity-zones-label span:nth-child(2) { color: var(--accent-light); text-align: center; }
+.parity-zones-label span:nth-child(3) { color: #fca5a5; text-align: right; }
 
 .parity-bar {
   position: relative;
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45), rgba(var(--secondary-rgb), 0.35));
+  display: grid;
+  grid-template-columns: 34% 32% 34%;
+  gap: 3px;
+  height: 11px;
+  margin: 1.35rem 0 0.9rem;
   overflow: visible;
 }
 
-.parity-zone {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 35%;
-  width: 30%;
+.parity-seg {
+  display: block;
+  height: 100%;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--accent-bg);
+}
+
+.parity-seg-cheap {
+  background: linear-gradient(90deg, rgba(22, 163, 74, 0.72), rgba(52, 211, 153, 0.52));
+}
+
+.parity-seg-fair {
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.52), rgba(var(--accent-rgb), 0.78));
+  border: 1px solid rgba(var(--accent-rgb), 0.65);
+}
+
+.parity-seg-high {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.55), rgba(239, 68, 68, 0.72));
 }
 
 .parity-marker {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 999px;
   background: #ffffff;
   border: 2.5px solid #0b0d11;
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.6);
   transform: translate(-50%, -50%);
   transition: left 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
 }
 
-.parity-legend {
+.parity-pin-tag {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: #0b0d11;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.parity-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.parity-stat {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
   display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  font-size: 0.74rem;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.parity-stat-current {
+  border-color: var(--border-strong);
+  background: var(--accent-bg);
+}
+
+.parity-stat small {
+  font-size: 0.7rem;
   color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.parity-stat strong {
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.parity-delta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.parity-explain {
+  margin: 0.7rem 0 0;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+@media (max-width: 560px) {
+  .parity-stats {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Ledger Column */

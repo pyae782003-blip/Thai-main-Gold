@@ -358,19 +358,44 @@
             </div>
           </div>
 
-          <div class="parity-box" id="parityBox">
+          <div class="parity-box" id="parityBox" data-zone="neutral">
             <div class="parity-head">
-              <span data-t="parityGaugeTitle"></span>
-              <span class="mono" id="paritySummary">—</span>
+              <span class="parity-title" data-t="parityGaugeTitle"></span>
+              <span class="parity-verdict" id="parityStatusBadge">—</span>
             </div>
+
+            <div class="parity-zones-label" aria-hidden="true">
+              <span data-t="parityCheap"></span>
+              <span data-t="parityFair"></span>
+              <span data-t="parityHigh"></span>
+            </div>
+
             <div class="parity-bar" aria-hidden="true">
-              <div class="parity-zone" id="parityZone"></div>
-              <div class="parity-marker" id="parityMarker"></div>
+              <span class="parity-seg parity-seg-cheap"></span>
+              <span class="parity-seg parity-seg-fair" id="parityZone"></span>
+              <span class="parity-seg parity-seg-high"></span>
+              <div class="parity-marker" id="parityMarker">
+                <span class="parity-pin-tag mono" id="parityPinPrice">—</span>
+              </div>
             </div>
-            <div class="parity-legend">
-              <span id="parityLeftLabel" class="mono">—</span>
-              <span id="parityRightLabel" class="mono">—</span>
+
+            <div class="parity-stats">
+              <div class="parity-stat">
+                <small data-t="parityWorldCol"></small>
+                <strong class="mono" id="parityLeftLabel">—</strong>
+              </div>
+              <div class="parity-stat parity-stat-current">
+                <small data-t="parityLocalCol"></small>
+                <strong class="mono" id="parityLocalPrice">—</strong>
+                <span class="parity-delta mono" id="paritySummary">—</span>
+              </div>
+              <div class="parity-stat">
+                <small data-t="parityLimitCol"></small>
+                <strong class="mono" id="parityRightLabel">—</strong>
+              </div>
             </div>
+
+            <p class="parity-explain" id="parityExplain"></p>
           </div>
 
           <details class="drawer world">
