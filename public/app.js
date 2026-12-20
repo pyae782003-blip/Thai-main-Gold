@@ -644,9 +644,43 @@ function buildSeasonalDecoMarkup(themeKey) {
 function buildSeasonalZeroMarkup(themeKey) {
   switch (themeKey) {
     case 'new-year':
-      return `<span class="year-orb" aria-label="0">
-        <span class="orb-cap"></span>
-        <span class="orb-sphere"><span class="orb-sheen"></span><span class="orb-sparkle"></span></span>
+      return `<span class="year-brush-zero" aria-label="0">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="nyBrushGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF5BF"/>
+              <stop offset="30%" stop-color="#F1C64D"/>
+              <stop offset="60%" stop-color="#C9921E"/>
+              <stop offset="85%" stop-color="#FAE084"/>
+              <stop offset="100%" stop-color="#8A5A0B"/>
+            </linearGradient>
+          </defs>
+          <!-- Left Sweeping Ribbed Ram Horn -->
+          <path d="M56 32C44 10 14 14 9 42c-3 18 9 34 25 32 7-1 11-5 10-9-9 1-16-6-15-17 1-12 11-18 22-11z" fill="url(#nyBrushGold)" stroke="#FFF5BF" stroke-width="1" stroke-linejoin="round"/>
+          <g stroke="#1a1408" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round">
+            <path d="M44 21l-5 10M32 21l-3 11M20 28l3 10M13 41l9 5M14 55l9-2M23 66l7-7"/>
+          </g>
+          <!-- Right Sweeping Ribbed Ram Horn -->
+          <path d="M84 32C96 10 126 14 131 42c3 18-9 34-25 32-7-1-11-5-10-9 9 1 16-6 15-17-1-12-11-18-22-11z" fill="url(#nyBrushGold)" stroke="#FFF5BF" stroke-width="1" stroke-linejoin="round"/>
+          <g stroke="#1a1408" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round">
+            <path d="M96 21l5 10M108 21l3 11M120 28l-3 10M127 41l-9 5M126 55l-9-2M117 66l-7-7"/>
+          </g>
+          <!-- Left & Right Pointed Ears -->
+          <path d="M46 47c-9 0-17 1-20 4 4 6 10 10 18 9" fill="none" stroke="url(#nyBrushGold)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M95 47c10-2 17-3 22-1-4 7-10 12-19 12" fill="url(#nyBrushGold)" opacity="0.88"/>
+          <!-- Fluffy Forehead Wool Crest -->
+          <path d="M48 44c-4-7 1-15 9-14 3-7 13-9 19-4 7-4 17 0 17 9 6 2 8 10 2 14-5 3-11 1-14-3-4 6-14 7-19 1-5 3-11 2-14-3z" fill="none" stroke="url(#nyBrushGold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Goat Face Contour -->
+          <path d="M45 58c-2 6-5 12-2 17 6 10 12 24 18 35 6 11 19 13 27 4 7-9 10-28 11-45 0-6-1-11-3-16" fill="none" stroke="url(#nyBrushGold)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Expressive Slanted Eyes -->
+          <path d="M51 61c6 1 11 5 13 12-7-1-12-5-13-12z" fill="url(#nyBrushGold)"/>
+          <path d="M94 59c-4 5-6 13-5 24-3-8-2-17 5-24z" fill="url(#nyBrushGold)"/>
+          <!-- Nose & Smile -->
+          <path d="M65 95c4 1 6 3 9 3s5-2 9-3c-2 5-5 8-9 8s-7-3-9-8z" fill="url(#nyBrushGold)"/>
+          <path d="M74 102v9M63 107c5 6 17 6 22 0" fill="none" stroke="url(#nyBrushGold)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Flowing Curly Beard & Neck Wool -->
+          <path d="M42 75c-8 4-9 14-2 19-9 8-12 20-3 27 1 5 4 9 9 8 4-1 7-6 9-11 2 7 6 14 11 15 4 0 7-6 9-12 3 5 6 8 9 7 4-2 5-8 4-13" fill="none" stroke="url(#nyBrushGold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </span>`;
 
     case 'chinese-new-year':
@@ -672,47 +706,12 @@ function buildSeasonalZeroMarkup(themeKey) {
 
     case 'songkran':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="skWater" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#E0F2FE"/>
-              <stop offset="45%" stop-color="#38BDF8"/>
-              <stop offset="100%" stop-color="#0369A1"/>
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="46" fill="none" stroke="url(#skWater)" stroke-width="13"/>
-          <circle cx="60" cy="60" r="35" fill="none" stroke="#BAE6FD" stroke-dasharray="10 8" stroke-width="2.2" opacity="0.8"/>
-          <path d="M60 8c6 10 11 16 11 22a11 11 0 1 1-22 0c0-6 5-12 11-22z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"/>
-          <g fill="#FACC15" stroke="#FEF08A" stroke-width="1">
-            <circle cx="24" cy="40" r="5"/><circle cx="96" cy="40" r="5"/>
-            <circle cx="24" cy="82" r="4.5"/><circle cx="96" cy="82" r="4.5"/>
-            <circle cx="60" cy="105" r="5.5"/>
-          </g>
-        </svg>
+        <img src="/songkran-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'mothers-day':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="mdGlow" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stop-color="#EFF6FF"/>
-              <stop offset="65%" stop-color="#60A5FA"/>
-              <stop offset="100%" stop-color="#1D4ED8"/>
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="42" fill="none" stroke="url(#mdGlow)" stroke-width="10"/>
-          <g fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2">
-            <circle cx="60" cy="18" r="8"/><circle cx="90" cy="30" r="8"/><circle cx="102" cy="60" r="8"/>
-            <circle cx="90" cy="90" r="8"/><circle cx="60" cy="102" r="8"/><circle cx="30" cy="90" r="8"/>
-            <circle cx="18" cy="60" r="8"/><circle cx="30" cy="30" r="8"/>
-          </g>
-          <g fill="#F5D076">
-            <circle cx="60" cy="18" r="2.8"/><circle cx="90" cy="30" r="2.8"/><circle cx="102" cy="60" r="2.8"/>
-            <circle cx="90" cy="90" r="2.8"/><circle cx="60" cy="102" r="2.8"/><circle cx="30" cy="90" r="2.8"/>
-            <circle cx="18" cy="60" r="2.8"/><circle cx="30" cy="30" r="2.8"/>
-          </g>
-        </svg>
+        <img src="/mothers-day-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'loy-krathong':
@@ -735,83 +734,23 @@ function buildSeasonalZeroMarkup(themeKey) {
 
     case 'fathers-day':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="fdGold" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#FEF9C3"/>
-              <stop offset="50%" stop-color="#FACC15"/>
-              <stop offset="100%" stop-color="#A16207"/>
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="44" fill="none" stroke="url(#fdGold)" stroke-width="14"/>
-          <circle cx="60" cy="60" r="30" fill="none" stroke="#FEF08A" stroke-width="2" stroke-dasharray="5 5"/>
-          <polygon points="60,8 65,24 55,24" fill="#FEF08A"/>
-          <polygon points="60,112 65,96 55,96" fill="#FEF08A"/>
-          <polygon points="8,60 24,65 24,55" fill="#FEF08A"/>
-          <polygon points="112,60 96,65 96,55" fill="#FEF08A"/>
-          <polygon points="23,23 36,31 31,36" fill="#FACC15"/>
-          <polygon points="97,23 84,31 89,36" fill="#FACC15"/>
-          <polygon points="23,97 36,89 31,84" fill="#FACC15"/>
-          <polygon points="97,97 84,89 89,84" fill="#FACC15"/>
-        </svg>
+        <img src="/fathers-day-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'season-hot':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="hotSun" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#FEF3C7"/>
-              <stop offset="52%" stop-color="#F59E0B"/>
-              <stop offset="100%" stop-color="#C2410C"/>
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="34" fill="none" stroke="url(#hotSun)" stroke-width="14"/>
-          <g stroke="#FDBA74" stroke-width="4" stroke-linecap="round">
-            <line x1="60" y1="6" x2="60" y2="18"/><line x1="60" y1="102" x2="60" y2="114"/>
-            <line x1="6" y1="60" x2="18" y2="60"/><line x1="102" y1="60" x2="114" y2="60"/>
-            <line x1="21" y1="21" x2="30" y2="30"/><line x1="90" y1="90" x2="99" y2="99"/>
-            <line x1="99" y1="21" x2="90" y2="30"/><line x1="30" y1="90" x2="21" y2="99"/>
-          </g>
-        </svg>
+        <img src="/hot-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'season-rainy':
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="rainGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#A7F3D0"/>
-              <stop offset="55%" stop-color="#34D399"/>
-              <stop offset="100%" stop-color="#047857"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="62" r="42" fill="none" stroke="url(#rainGrad)" stroke-width="12"/>
-          <path d="M60 14c12 18 22 30 22 44a22 22 0 1 1-44 0c0-14 10-26 22-44z" fill="url(#rainGrad)" fill-opacity="0.28" stroke="#A7F3D0" stroke-width="2.4"/>
-          <circle cx="52" cy="54" r="5" fill="#FFFFFF" opacity="0.7"/>
-        </svg>
+        <img src="/rainy-zero.png" alt="0" class="year-emblem-img">
       </span>`;
 
     case 'season-cool':
     default:
       return `<span class="year-emblem" aria-label="0">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="coolStar" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="50%" stop-color="#E8C56B"/>
-              <stop offset="100%" stop-color="#9C792A"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="42" fill="none" stroke="url(#coolStar)" stroke-width="10"/>
-          <g stroke="#FFF3C4" stroke-width="2.5" stroke-linecap="round">
-            <line x1="60" y1="18" x2="60" y2="102"/>
-            <line x1="18" y1="60" x2="102" y2="60"/>
-            <line x1="30" y1="30" x2="90" y2="90"/>
-            <line x1="90" y1="30" x2="30" y2="90"/>
-          </g>
-          <circle cx="60" cy="60" r="10" fill="#101520" stroke="#FFF3C4" stroke-width="2.5"/>
-        </svg>
+        <img src="/cool-zero.png" alt="0" class="year-emblem-img">
       </span>`;
   }
 }
