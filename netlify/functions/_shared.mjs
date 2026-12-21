@@ -1,5 +1,7 @@
 const GTA_URL = 'https://www.goldtraders.or.th/';
 const GTA_CLASSIC_URL = 'https://classic.goldtraders.or.th/';
+const GTA_CHNWT_URL = 'https://api.chnwt.dev/thai-gold-api/latest';
+const THAIGOLD_FEED_URL = 'https://www.thaigold.info/RealTimeDataV2/gtdata_.txt';
 const GOLD_API_URL = 'https://api.gold-api.com/price/XAU';
 const ECB_FX_URL = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
 const ECB_DOCS_URL =
@@ -165,14 +167,103 @@ async function fetchText(url, timeoutMs = 8500) {
   return response.text();
 }
 
-async function fetchGtaQuote() {
-  try {
-    const html = await fetchText(GTA_URL, 9000);
-    return parseGtaHtml(html);
-  } catch {
-    const classicHtml = await fetchText(GTA_CLASSIC_URL, 9000);
-    return parseClassicGtaHtml(classicHtml);
+const THAI_MONTHS = {
+  'มกราคม': 1,
+  'กุมภาพันธ์': 2,
+  'มีนาคม': 3,
+  'เมษายน': 4,
+  'พฤษภาคม': 5,
+  'มิถุนายน': 6,
+  'กรกฎาคม': 7,
+  'สิงหาคม': 8,
+  'กันยายน': 9,
+  'ตุลาคม': 10,
+  'พฤศจิกายน': 11,
+  'ธันวาคม': 12,
+};
+
+function parseThaiDateAndTime(dateStr, timeStr) {
+  let dd = null;
+  let mm = null;
+  let yyyy = null;
+
+  const numDate = String(dateStr || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (numDate) {
+    dd = Number(numDate[1]);
+    mm = Number(numDate[2]);
+    yyyy = Number(numDate[3]);
+  } else {
+    const thDate = String(dateStr || '').match(/(\d{1,2})\s+([^\s\d]+)\s+(\d{4})/);
+    if (thDate && THAI_MONTHS[thDate[2]]) {
+      dd = Number(thDate[1]);
+      mm = THAI_MONTHS[thDate[2]];
+      yyyy = Number(thDate[3]);
+    }
   }
+
+  const tm = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+  if (!dd || !mm || !yyyy || !tm) return null;
+  const ceYear = yyyy > 2400 ? yyyy - 543 : yyyy;
+  const iso = `${ceYear}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}T${tm[1].padStart(2, '0')}:${tm[2]}:00`;
+  return parseBangkokLocalIso(iso);
+}
+
+async function fetchChnwtGta() {
+  const [chnwtRes, feedRes] = await Promise.allSettled([
+    fetchText(GTA_CHNWT_URL, 5000),
+    fetchText(THAIGOLD_FEED_URL, 3500),
+  ]);
+  if (chnwtRes.status !== 'fulfilled') throw new Error('CHNWT GTA API failed');
+  const json = JSON.parse(chnwtRes.value);
+  const resp = json?.response;
+  const toNum = (s) => {
+    const m = String(s ?? '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : NaN;
+  };
+  const buy = toNum(resp?.price?.gold_bar?.buy);
+  const sell = toNum(resp?.price?.gold_bar?.sell);
+  const ornBuy = toNum(resp?.price?.gold?.buy);
+  const ornSell = toNum(resp?.price?.gold?.sell);
+  const at = parseThaiDateAndTime(resp?.update_date, resp?.update_time);
+  const seqMatch = String(resp?.update_time || '').match(/ครั้งที่\s*(\d+)/);
+  const no = seqMatch ? Number(seqMatch[1]) : 1;
+
+  if (!at || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell < buy) {
+    throw new Error('Invalid CHNWT GTA payload');
+  }
+
+  let change = null;
+  if (feedRes.status === 'fulfilled') {
+    try {
+      const feed = JSON.parse(feedRes.value);
+      const gtaItem = Array.isArray(feed) ? feed.find((x) => x?.name === 'สมาคมฯ') : null;
+      const diff = Number(gtaItem?.diff);
+      if (Number.isFinite(diff)) change = diff;
+    } catch {}
+  }
+
+  return {
+    at,
+    no,
+    buy,
+    sell,
+    ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
+    ornSell: Number.isFinite(ornSell) ? ornSell : null,
+    change,
+  };
+}
+
+async function fetchGtaQuote() {
+  const [directRes, chnwtRes, classicRes] = await Promise.allSettled([
+    fetchText(GTA_URL, 4500).then(parseGtaHtml),
+    fetchChnwtGta(),
+    fetchText(GTA_CLASSIC_URL, 4500).then(parseClassicGtaHtml),
+  ]);
+
+  if (directRes.status === 'fulfilled') return directRes.value;
+  if (chnwtRes.status === 'fulfilled') return chnwtRes.value;
+  if (classicRes.status === 'fulfilled') return classicRes.value;
+  throw new Error('All GTA upstream sources failed');
 }
 
 async function fetchGoldSpot() {
