@@ -16,6 +16,8 @@ const L = {
     decisionDesc: 'Gold bars · 96.5%',
     spread: 'Gold-bar spread',
     marketDirection: 'vs previous announcement',
+    barDirection: 'Gold bar · vs previous announcement',
+    ornDirection: 'Jewelry · vs previous announcement',
     risk: 'A signal uses the prices shown, before extra shop fees. It does not predict where gold goes next.',
     calc: 'Gold-bar trade calculator',
     calcDesc: 'Enter your entry price, proposed resale quote and total fees. Values are illustrative, not a forecast.',
@@ -143,6 +145,8 @@ const L = {
     decisionDesc: 'ရွှေတုံး 96.5%',
     spread: 'ရွှေတုံး ဝယ်/ရောင်းဈေးကွာဟချက်',
     marketDirection: 'အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
+    barDirection: 'ရွှေတုံးဈေး · အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
+    ornDirection: 'ရွှေထည်ဈေး · အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
     risk: 'ပြထားတဲ့ဈေးနဲ့ တွက်ထားတာပါ။ ဆိုင်ရဲ့ အပိုအခကြေးငွေ မပါသေးသလို နောက်ဈေးကိုလည်း အာမမခံပါဘူး။',
     calc: 'ရွှေတုံး အမြတ်/အရှုံး တွက်ရန်',
     calcDesc: 'ကိုယ်ဝယ်ခဲ့တဲ့ဈေး၊ ပြန်ရောင်းမယ့်ဈေးနဲ့ စုစုပေါင်း အခကြေးငွေ ထည့်ပါ။ ခန့်မှန်းဈေး မဟုတ်ပါဘူး။',
@@ -949,6 +953,20 @@ function renderTelemetry(x) {
     put('heroChange', '—');
     badge.textContent = manual ? 'MANUAL' : '—';
     badge.className = 'chip chip-accent';
+  }
+
+  const ornChg = !manual && Number.isFinite(x?.ornChange ?? x?.change) ? (x?.ornChange ?? x?.change) : NaN;
+  const ornBadge = $('heroOrnChangeBadge');
+  if (Number.isFinite(ornChg)) {
+    const dirKey = ornChg > 0 ? 'up' : ornChg < 0 ? 'down' : 'flat';
+    const arrow = ornChg > 0 ? '▲' : ornChg < 0 ? '▼' : '—';
+    put('heroOrnChange', `${arrow} ${t(dirKey)}`);
+    ornBadge.textContent = `${signedPrice(ornChg)} THB`;
+    ornBadge.className = `chip ${ornChg > 0 ? 'chip-up' : ornChg < 0 ? 'chip-down' : 'chip-accent'}`;
+  } else {
+    put('heroOrnChange', '—');
+    ornBadge.textContent = manual ? 'MANUAL' : '—';
+    ornBadge.className = 'chip chip-accent';
   }
 
   const wVal = data?.world?.indicativeThbPerBahtWeight;

@@ -147,7 +147,12 @@ function parseGtaHtml(html) {
   if (!rows.length) throw new Error('No GTA rows');
   rows.sort((a, b) => b.atMs - a.atMs || b.no - a.no || b.id - a.id);
   const { id: _id, atMs: _atMs, ...latest } = rows[0];
-  return latest;
+  const prev = rows[1];
+  const ornChange =
+    prev && Number.isFinite(latest.ornSell) && Number.isFinite(prev.ornSell)
+      ? Math.round((latest.ornSell - prev.ornSell) * 100) / 100
+      : latest.change;
+  return { ...latest, ornChange };
 }
 
 async function fetchHshGta() {

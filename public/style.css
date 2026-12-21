@@ -1608,20 +1608,22 @@ html[data-festival="new-year"] .year-display {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
   padding-top: 1.3rem;
   border-top: 1px solid var(--border);
 }
 
 .telemetry-item {
-  padding: 0.75rem 0.95rem;
+  padding: 0.78rem 0.9rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-input);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .telemetry-item-link {
@@ -1636,13 +1638,15 @@ html[data-festival="new-year"] .year-display {
 }
 
 .metric-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
   color: var(--text-muted);
 }
 
 .telemetry-item strong {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .prism-link {
