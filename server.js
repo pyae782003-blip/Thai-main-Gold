@@ -12,6 +12,7 @@ const HOST = process.env.HOST || '127.0.0.1';
 
 const GTA_URL = 'https://www.goldtraders.or.th/';
 const GTA_CLASSIC_URL = 'https://classic.goldtraders.or.th/';
+const GTA_HSH_URL = 'https://apicheckpricev3.huasengheng.com/api/Values/GetPrice/';
 const GTA_CHNWT_URL = 'https://api.chnwt.dev/thai-gold-api/latest';
 const THAIGOLD_FEED_URL = 'https://www.thaigold.info/RealTimeDataV2/gtdata_.txt';
 const GOLD_API_URL = 'https://api.gold-api.com/price/XAU';
@@ -262,14 +263,51 @@ async function fetchChnwtGta() {
   };
 }
 
+async function fetchHshGta() {
+  const text = await fetchText(GTA_HSH_URL, 4500);
+  const arr = JSON.parse(text);
+  if (!Array.isArray(arr)) throw new Error('Invalid HSH JSON');
+  const ref = arr.find((x) => x?.GoldType === 'REF' && String(x?.GoldCode || '').includes('96.5'));
+  const jewel = arr.find((x) => x?.GoldType === 'JEWEL' && String(x?.GoldCode || '').includes('96.5'));
+  if (!ref) throw new Error('Missing HSH REF');
+  const toNum = (s) => {
+    const m = String(s ?? '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : NaN;
+  };
+  const buy = toNum(ref.Buy);
+  const sell = toNum(ref.Sell);
+  const ornBuy = toNum(jewel?.Buy);
+  const ornSell = toNum(jewel?.Sell);
+  const at = parseBangkokLocalIso(ref.TimeUpdate);
+  const changeRaw = Number(ref.SellChange ?? ref.BuyChange);
+  if (!at || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell < buy) {
+    throw new Error('Invalid HSH REF values');
+  }
+  return {
+    at,
+    no: null,
+    buy,
+    sell,
+    ornBuy: Number.isFinite(ornBuy) ? ornBuy : Math.round(buy * 0.980004 * 100) / 100,
+    ornSell: Number.isFinite(ornSell) ? ornSell : sell + 800,
+    change: Number.isFinite(changeRaw) ? changeRaw : null,
+  };
+}
+
 async function fetchGtaQuote() {
-  const [directRes, chnwtRes, classicRes] = await Promise.allSettled([
+  const [directRes, hshRes, chnwtRes, classicRes] = await Promise.allSettled([
     fetchText(GTA_URL, 4500).then(parseGtaHtml),
+    fetchHshGta(),
     fetchChnwtGta(),
     fetchText(GTA_CLASSIC_URL, 4500).then(parseClassicGtaHtml),
   ]);
 
   if (directRes.status === 'fulfilled') return directRes.value;
+  if (hshRes.status === 'fulfilled') {
+    const q = { ...hshRes.value };
+    if (chnwtRes.status === 'fulfilled' && chnwtRes.value.no) q.no = chnwtRes.value.no;
+    return q;
+  }
   if (chnwtRes.status === 'fulfilled') return chnwtRes.value;
   if (classicRes.status === 'fulfilled') return classicRes.value;
   throw new Error('All GTA upstream sources failed');

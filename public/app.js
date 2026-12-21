@@ -1111,19 +1111,20 @@ function putPriceAnimated(id, nextText) {
   TradeTracker.render();
 }
 
-async function refresh() {
+async function refresh(forceFresh = false) {
   const n = ++seq;
   busy = true;
   show();
   try {
-    const r = await fetch(`/api/quotes?fresh=1&t=${Date.now()}`, {
+    const qs = forceFresh ? `fresh=1&t=${Date.now()}` : `t=${Date.now()}`;
+    const r = await fetch(`/api/quotes?${qs}`, {
       cache: 'no-store',
       signal: AbortSignal.timeout(12000),
     });
     const result = await r.json();
-    if (n === seq) data = result;
+    if (n === seq && (result?.quote || !data?.quote)) data = result;
   } catch {
-    if (n === seq) data = null;
+    if (n === seq && !data?.quote) data = null;
   }
   if (n === seq) {
     busy = false;
@@ -1179,7 +1180,7 @@ $('guideToggle').onclick = () => {
 $('refresh').onclick = () => {
   manual = null;
   put('manualMsg', '');
-  refresh();
+  refresh(true);
 };
 
 for (const k of ['qty', 'cost', 'exit', 'fees']) {

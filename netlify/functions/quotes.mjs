@@ -3,7 +3,9 @@ import { getLiveQuotesPayload } from './_shared.mjs';
 export default async (req) => {
   try {
     const url = new URL(req.url);
-    const payload = await getLiveQuotesPayload();
+    const debug = url.searchParams.get('debug') === '1';
+    const force = url.searchParams.get('fresh') === '1';
+    const payload = await getLiveQuotesPayload({ debug, force });
     const daysParam = Number(url.searchParams.get('days'));
     const body =
       Number.isFinite(daysParam) && daysParam > 0
