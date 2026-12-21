@@ -11,6 +11,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 
 const GTA_URL = 'https://www.goldtraders.or.th/';
+const GTA_CLASSIC_URL = 'https://classic.goldtraders.or.th/';
 const GOLD_API_URL = 'https://api.gold-api.com/price/XAU';
 const ECB_FX_URL = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
 const ECB_DOCS_URL =
@@ -19,7 +20,7 @@ const ECB_DOCS_URL =
 const TROY_OZ_GRAMS = 31.1034768;
 const BAHT_WEIGHT_GRAMS = 15.244;
 const PURITY_965 = 0.965;
-const CACHE_TTL_MS = 45_000;
+const CACHE_TTL_MS = 10_000;
 const SPOT_FRESH_MS = 30 * 60 * 1000;
 
 const MIME_TYPES = {
@@ -68,45 +69,103 @@ function parseBangkokLocalIso(raw) {
 }
 
 function parseGtaHtml(html) {
-  const num = (key) => {
-    const match = html.match(new RegExp(`\\\\?"${key}\\\\?"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)`));
-    return match ? Number(match[1]) : NaN;
-  };
-  const str = (key) => {
-    const match = html.match(new RegExp(`\\\\?"${key}\\\\?"\\s*:\\s*\\\\?"([^"\\\\]+)\\\\?"`));
-    return match ? match[1] : null;
-  };
+  const unesc = html.replace(/\\"/g, '"');
+  const rows = [];
 
-  const buy = num('bL_BuyPrice');
-  const sell = num('bL_SellPrice');
-  const ornBuy = num('oM965_BuyPrice');
-  const ornSell = num('oM965_SellPrice');
-  const changeRaw = num('priceChangeFromPrevRow');
-  const seqRaw = num('priceSeq');
-  const seqFallback = num('seq');
-  const at = parseBangkokLocalIso(str('asTime'));
+  for (const m of unesc.matchAll(/\{"goldPriceID":\d+[^}]+\}/g)) {
+    try {
+      const o = JSON.parse(m[0]);
+      const at = parseBangkokLocalIso(o.asTime);
+      const buy = Number(o.bL_BuyPrice);
+      const sell = Number(o.bL_SellPrice);
+      const ornBuy = Number(o.oM965_BuyPrice);
+      const ornSell = Number(o.oM965_SellPrice);
+      const changeRaw = Number(o.priceChangeFromPrevRow);
+      const seqRaw = Number(o.priceSeq ?? o.seq);
+      const id = Number(o.goldPriceID) || 0;
 
-  if (!at || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell < buy) {
-    throw new Error('Could not parse GTA gold price payload');
+      if (at && Number.isFinite(buy) && Number.isFinite(sell) && buy > 0 && sell >= buy) {
+        rows.push({
+          id,
+          at,
+          atMs: Date.parse(at),
+          no: Number.isFinite(seqRaw) ? seqRaw : 1,
+          buy,
+          sell,
+          ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
+          ornSell: Number.isFinite(ornSell) ? ornSell : null,
+          change: Number.isFinite(changeRaw) ? changeRaw : null,
+        });
+      }
+    } catch {
+      // Skip malformed fragments
+    }
   }
+
+  if (rows.length > 0) {
+    rows.sort((a, b) => b.atMs - a.atMs || b.no - a.no || b.id - a.id);
+    const { id: _id, atMs: _atMs, ...latest } = rows[0];
+    return latest;
+  }
+
+  throw new Error('Could not parse GTA gold price payload');
+}
+
+function parseClassicGtaHtml(html) {
+  const extract = (key) => {
+    const m = html.match(new RegExp(`id="[^"]*${key}[^"]*"[^>]*>(.*?)</(?:span|b|font)`, 'i'));
+    return m ? m[1].replace(/<[^>]+>/g, '').trim() : '';
+  };
+  const toNum = (s) => {
+    const cleaned = String(s || '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return cleaned ? Number(cleaned[0]) : NaN;
+  };
+
+  const timeRaw = extract('lblAsTime');
+  const buy = toNum(extract('lblBLBuy'));
+  const sell = toNum(extract('lblBLSell'));
+  const ornBuy = toNum(extract('lblOMBuy'));
+  const ornSell = toNum(extract('lblOMSell'));
+
+  // e.g. "21/12/2569 เวลา 12:41 น. (ครั้งที่ 12)"
+  const tm = timeRaw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[^\d]+(\d{1,2}):(\d{2})/);
+  if (!tm || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell < buy) {
+    throw new Error('Could not parse classic GTA HTML');
+  }
+
+  const dd = tm[1].padStart(2, '0');
+  const mm = tm[2].padStart(2, '0');
+  const rawYear = Number(tm[3]);
+  const yyyy = rawYear > 2400 ? rawYear - 543 : rawYear;
+  const hh = tm[4].padStart(2, '0');
+  const min = tm[5].padStart(2, '0');
+  const at = parseBangkokLocalIso(`${yyyy}-${mm}-${dd}T${hh}:${min}:00`);
+  const seqMatch = timeRaw.match(/ครั้งที่\s*(\d+)/);
+  const no = seqMatch ? Number(seqMatch[1]) : 1;
+
+  if (!at) throw new Error('Invalid classic GTA timestamp');
 
   return {
     at,
-    no: Number.isFinite(seqRaw) ? seqRaw : Number.isFinite(seqFallback) ? seqFallback : 1,
+    no,
     buy,
     sell,
     ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
     ornSell: Number.isFinite(ornSell) ? ornSell : null,
-    change: Number.isFinite(changeRaw) ? changeRaw : null,
+    change: null,
   };
 }
 
-async function fetchText(url, timeoutMs = 8000) {
+async function fetchText(url, timeoutMs = 8500) {
   const response = await fetch(url, {
+    cache: 'no-store',
     signal: AbortSignal.timeout(timeoutMs),
     headers: {
-      'user-agent': 'ThaiGoldDesk/1.0 (+https://www.goldtraders.or.th/)',
+      'user-agent':
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
       accept: 'text/html,application/xml,application/json;q=0.9,*/*;q=0.8',
+      'cache-control': 'no-cache',
+      pragma: 'no-cache',
     },
   });
   if (!response.ok) {
@@ -116,8 +175,13 @@ async function fetchText(url, timeoutMs = 8000) {
 }
 
 async function fetchGtaQuote() {
-  const html = await fetchText(GTA_URL, 9000);
-  return parseGtaHtml(html);
+  try {
+    const html = await fetchText(GTA_URL, 9000);
+    return parseGtaHtml(html);
+  } catch {
+    const classicHtml = await fetchText(GTA_CLASSIC_URL, 9000);
+    return parseClassicGtaHtml(classicHtml);
+  }
 }
 
 async function fetchGoldSpot() {

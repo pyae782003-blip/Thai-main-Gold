@@ -1116,7 +1116,10 @@ async function refresh() {
   busy = true;
   show();
   try {
-    const r = await fetch('/api/quotes?fresh=1', { signal: AbortSignal.timeout(12000) });
+    const r = await fetch(`/api/quotes?fresh=1&t=${Date.now()}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(12000),
+    });
     const result = await r.json();
     if (n === seq) data = result;
   } catch {
@@ -1554,7 +1557,7 @@ const TradeTracker = (() => {
   function poll(force = false) {
     if (document.visibilityState !== 'visible' || busy) return;
     const now = Date.now();
-    if (!force && now - lastPoll < 55000) return;
+    if (!force && now - lastPoll < 28000) return;
     lastPoll = now;
     refresh();
   }
@@ -1573,7 +1576,7 @@ const TradeTracker = (() => {
     }
   });
 
-  setInterval(() => poll(), 60000);
+  setInterval(() => poll(), 30000);
   return { render };
 })();
 

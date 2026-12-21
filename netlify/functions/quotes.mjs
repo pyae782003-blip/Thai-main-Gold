@@ -14,7 +14,7 @@ export default async (req) => {
       status: 200,
       headers: {
         'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'public, max-age=0, s-maxage=30',
+        'cache-control': 'no-store, no-cache, must-revalidate',
       },
     });
   } catch (err) {
