@@ -125,6 +125,7 @@ function parseGtaHtml(html) {
       const ornBuy = Number(o.oM965_BuyPrice);
       const ornSell = Number(o.oM965_SellPrice);
       const changeRaw = Number(o.priceChangeFromPrevRow);
+      const dayChangeRaw = Number(o.priceChangeFromPrevDayLast);
       const seqRaw = Number(o.priceSeq ?? o.seq);
       const id = Number(o.goldPriceID) || 0;
 
@@ -139,6 +140,7 @@ function parseGtaHtml(html) {
           ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
           ornSell: Number.isFinite(ornSell) ? ornSell : null,
           change: Number.isFinite(changeRaw) ? changeRaw : null,
+          dayChange: Number.isFinite(dayChangeRaw) ? dayChangeRaw : null,
         });
       }
     } catch {}
@@ -152,7 +154,7 @@ function parseGtaHtml(html) {
     prev && Number.isFinite(latest.ornSell) && Number.isFinite(prev.ornSell)
       ? Math.round((latest.ornSell - prev.ornSell) * 100) / 100
       : latest.change;
-  return { ...latest, ornChange };
+  return { ...latest, ornChange, ornDayChange: latest.dayChange };
 }
 
 async function fetchHshGta() {
@@ -237,7 +239,9 @@ async function fetchThaigoldFeed() {
     sell,
     ornBuy: Math.round(buy * 0.980004 * 100) / 100,
     ornSell: sell + 800,
-    change: Number.isFinite(diff) ? diff : null,
+    change: null,
+    dayChange: Number.isFinite(diff) ? diff : null,
+    ornDayChange: Number.isFinite(diff) ? diff : null,
   };
 }
 
@@ -288,27 +292,46 @@ async function fetchGtaQuote(debugInfo) {
     };
   }
 
-  // Prefer direct GTA (has exact seq + exact per-announcement change)
-  if (directRes.status === 'fulfilled') return directRes.value;
+  const feedDayChange = feedRes.status === 'fulfilled' ? feedRes.value.dayChange : null;
 
-  // Next prefer HSH official REF + JEWEL (exact GTA prices, timestamp, per-announcement change!)
+  // Prefer direct GTA (has exact seq + exact per-announcement & vs-yesterday change)
+  if (directRes.status === 'fulfilled') {
+    const q = { ...directRes.value };
+    if (!Number.isFinite(q.dayChange) && Number.isFinite(feedDayChange)) {
+      q.dayChange = feedDayChange;
+      q.ornDayChange = feedDayChange;
+    }
+    return q;
+  }
+
+  // Next prefer HSH official REF + JEWEL (exact GTA prices, timestamp, per-announcement change) + feed dayChange (-200)
   if (hshRes.status === 'fulfilled') {
     const q = { ...hshRes.value };
     if (chnwtRes.status === 'fulfilled' && chnwtRes.value.no) q.no = chnwtRes.value.no;
     else if (classicRes.status === 'fulfilled' && classicRes.value.no) q.no = classicRes.value.no;
+    if (Number.isFinite(feedDayChange)) {
+      q.dayChange = feedDayChange;
+      q.ornDayChange = feedDayChange;
+    }
     return q;
   }
 
-  // Next prefer CHNWT GTA JSON (enriched with change if feed succeeded)
+  // Next prefer CHNWT GTA JSON (enriched with dayChange from feed)
   if (chnwtRes.status === 'fulfilled') {
     const q = { ...chnwtRes.value };
-    if (q.change === null && feedRes.status === 'fulfilled') q.change = feedRes.value.change;
+    if (Number.isFinite(feedDayChange)) {
+      q.dayChange = feedDayChange;
+      q.ornDayChange = feedDayChange;
+    }
     return q;
   }
 
   if (classicRes.status === 'fulfilled') {
     const q = { ...classicRes.value };
-    if (q.change === null && feedRes.status === 'fulfilled') q.change = feedRes.value.change;
+    if (Number.isFinite(feedDayChange)) {
+      q.dayChange = feedDayChange;
+      q.ornDayChange = feedDayChange;
+    }
     return q;
   }
 

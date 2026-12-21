@@ -84,6 +84,7 @@ function parseGtaHtml(html) {
       const ornBuy = Number(o.oM965_BuyPrice);
       const ornSell = Number(o.oM965_SellPrice);
       const changeRaw = Number(o.priceChangeFromPrevRow);
+      const dayChangeRaw = Number(o.priceChangeFromPrevDayLast);
       const seqRaw = Number(o.priceSeq ?? o.seq);
       const id = Number(o.goldPriceID) || 0;
 
@@ -98,6 +99,7 @@ function parseGtaHtml(html) {
           ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
           ornSell: Number.isFinite(ornSell) ? ornSell : null,
           change: Number.isFinite(changeRaw) ? changeRaw : null,
+          dayChange: Number.isFinite(dayChangeRaw) ? dayChangeRaw : null,
         });
       }
     } catch {
@@ -113,7 +115,7 @@ function parseGtaHtml(html) {
       prev && Number.isFinite(latest.ornSell) && Number.isFinite(prev.ornSell)
         ? Math.round((latest.ornSell - prev.ornSell) * 100) / 100
         : latest.change;
-    return { ...latest, ornChange };
+    return { ...latest, ornChange, ornDayChange: latest.dayChange };
   }
 
   throw new Error('Could not parse GTA gold price payload');
@@ -264,7 +266,9 @@ async function fetchChnwtGta() {
     sell,
     ornBuy: Number.isFinite(ornBuy) ? ornBuy : null,
     ornSell: Number.isFinite(ornSell) ? ornSell : null,
-    change,
+    change: null,
+    dayChange: change,
+    ornDayChange: change,
   };
 }
 
@@ -307,14 +311,34 @@ async function fetchGtaQuote() {
     fetchText(GTA_CLASSIC_URL, 4500).then(parseClassicGtaHtml),
   ]);
 
-  if (directRes.status === 'fulfilled') return directRes.value;
+  const fallbackDayChange = chnwtRes.status === 'fulfilled' ? chnwtRes.value.dayChange : null;
+
+  if (directRes.status === 'fulfilled') {
+    const q = { ...directRes.value };
+    if (!Number.isFinite(q.dayChange) && Number.isFinite(fallbackDayChange)) {
+      q.dayChange = fallbackDayChange;
+      q.ornDayChange = fallbackDayChange;
+    }
+    return q;
+  }
   if (hshRes.status === 'fulfilled') {
     const q = { ...hshRes.value };
     if (chnwtRes.status === 'fulfilled' && chnwtRes.value.no) q.no = chnwtRes.value.no;
+    if (Number.isFinite(fallbackDayChange)) {
+      q.dayChange = fallbackDayChange;
+      q.ornDayChange = fallbackDayChange;
+    }
     return q;
   }
   if (chnwtRes.status === 'fulfilled') return chnwtRes.value;
-  if (classicRes.status === 'fulfilled') return classicRes.value;
+  if (classicRes.status === 'fulfilled') {
+    const q = { ...classicRes.value };
+    if (Number.isFinite(fallbackDayChange)) {
+      q.dayChange = fallbackDayChange;
+      q.ornDayChange = fallbackDayChange;
+    }
+    return q;
+  }
   throw new Error('All GTA upstream sources failed');
 }
 

@@ -16,8 +16,8 @@ const L = {
     decisionDesc: 'Gold bars · 96.5%',
     spread: 'Gold-bar spread',
     marketDirection: 'vs previous announcement',
-    barDirection: 'Gold bar · vs previous announcement',
-    ornDirection: 'Jewelry · vs previous announcement',
+    barDirection: 'Gold bar · vs yesterday',
+    ornDirection: 'Jewelry · vs yesterday',
     risk: 'A signal uses the prices shown, before extra shop fees. It does not predict where gold goes next.',
     calc: 'Gold-bar trade calculator',
     calcDesc: 'Enter your entry price, proposed resale quote and total fees. Values are illustrative, not a forecast.',
@@ -145,8 +145,8 @@ const L = {
     decisionDesc: 'ရွှေတုံး 96.5%',
     spread: 'ရွှေတုံး ဝယ်/ရောင်းဈေးကွာဟချက်',
     marketDirection: 'အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
-    barDirection: 'ရွှေတုံးဈေး · အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
-    ornDirection: 'ရွှေထည်ဈေး · အရင်ကြေညာချက်နဲ့ နှိုင်းယှဉ်',
+    barDirection: 'ရွှေတုံးဈေး · မနေ့ကဈေးနဲ့ နှိုင်းယှဉ်',
+    ornDirection: 'ရွှေထည်ဈေး · မနေ့ကဈေးနဲ့ နှိုင်းယှဉ်',
     risk: 'ပြထားတဲ့ဈေးနဲ့ တွက်ထားတာပါ။ ဆိုင်ရဲ့ အပိုအခကြေးငွေ မပါသေးသလို နောက်ဈေးကိုလည်း အာမမခံပါဘူး။',
     calc: 'ရွှေတုံး အမြတ်/အရှုံး တွက်ရန်',
     calcDesc: 'ကိုယ်ဝယ်ခဲ့တဲ့ဈေး၊ ပြန်ရောင်းမယ့်ဈေးနဲ့ စုစုပေါင်း အခကြေးငွေ ထည့်ပါ။ ခန့်မှန်းဈေး မဟုတ်ပါဘူး။',
@@ -941,7 +941,7 @@ function renderTelemetry(x) {
         : '0%';
   }
 
-  const chg = !manual && Number.isFinite(x?.change) ? x.change : NaN;
+  const chg = !manual && Number.isFinite(x?.dayChange ?? x?.change) ? (x?.dayChange ?? x?.change) : NaN;
   const badge = $('heroChangeBadge');
   if (Number.isFinite(chg)) {
     const dirKey = chg > 0 ? 'up' : chg < 0 ? 'down' : 'flat';
@@ -955,7 +955,10 @@ function renderTelemetry(x) {
     badge.className = 'chip chip-accent';
   }
 
-  const ornChg = !manual && Number.isFinite(x?.ornChange ?? x?.change) ? (x?.ornChange ?? x?.change) : NaN;
+  const ornChg =
+    !manual && Number.isFinite(x?.ornDayChange ?? x?.dayChange ?? x?.ornChange ?? x?.change)
+      ? (x?.ornDayChange ?? x?.dayChange ?? x?.ornChange ?? x?.change)
+      : NaN;
   const ornBadge = $('heroOrnChangeBadge');
   if (Number.isFinite(ornChg)) {
     const dirKey = ornChg > 0 ? 'up' : ornChg < 0 ? 'down' : 'flat';
