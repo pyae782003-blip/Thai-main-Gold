@@ -1,4 +1,4 @@
-import { getLiveQuotesPayload } from '../netlify/functions/_shared.mjs';
+import { getLiveQuotesPayload } from '../lib/quotes-core.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

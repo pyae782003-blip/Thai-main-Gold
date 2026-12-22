@@ -1,4 +1,4 @@
-import { getLiveQuotesPayload, formatBangkokTime, formatPrice } from '../netlify/functions/_shared.mjs';
+import { getLiveQuotesPayload, formatBangkokTime, formatPrice } from '../lib/quotes-core.mjs';
 
 function escapeHtml(str) {
   return String(str ?? '')

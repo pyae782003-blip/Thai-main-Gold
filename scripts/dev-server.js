@@ -4,8 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PUBLIC_DIR = path.join(__dirname, 'public');
-const SNAPSHOT_PATH = path.join(__dirname, 'data', 'snapshot.json');
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const SNAPSHOT_PATH = path.join(__dirname, '..', 'data', 'snapshot.json');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';

@@ -9,17 +9,17 @@
     "change": -50
   },
   "world": {
-    "usdPerTroyOunce": 3653.100098,
-    "spotAt": "2026-12-21T07:31:03.000Z",
+    "usdPerTroyOunce": 3654.800049,
+    "spotAt": "2026-12-21T07:39:33.000Z",
     "spotFresh": true,
     "thbPerUsd": 34.20029895366218,
     "fxDate": "2026-12-18",
-    "indicativeThbPerBahtWeight": 59089.292534611974,
+    "indicativeThbPerBahtWeight": 59116.78942745335,
     "spotSource": "https://gold-api.com/",
     "fxSource": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
   },
   "source": "https://www.goldtraders.or.th/",
-  "retrievedAt": "2026-12-21T07:29:14.711Z",
+  "retrievedAt": "2026-12-21T07:37:50.619Z",
   "unit": "THB per baht-weight",
   "freshness": "announced_today",
   "history": [
