@@ -1,0 +1,20 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/ai",
+      "destination": "/api/ai"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(style\\.css|app\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
